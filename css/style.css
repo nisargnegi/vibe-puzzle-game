@@ -1,0 +1,210 @@
+:root {
+    --bg-color: #0f172a;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    
+    /* Neon Colors */
+    --neon-cyan: #06b6d4;
+    --neon-purple: #a855f7;
+    --neon-green: #22c55e;
+    --neon-pink: #ec4899;
+    --neon-yellow: #eab308;
+    --neon-orange: #f97316;
+
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+h1, h2 {
+    font-family: 'Outfit', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.status-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--neon-cyan);
+    margin-bottom: 1.5rem;
+}
+
+#app {
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+    padding: 2rem;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Glow Effects */
+.glow-text {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.text-rainbow {
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+/* Glassmorphism Button */
+.glass-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    color: var(--text-primary);
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-family: 'Outfit', sans-serif;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2rem;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+    transform: translateY(-2px);
+}
+
+.glass-btn.hidden {
+    display: none;
+}
+
+/* Grids */
+.level-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+.game-board {
+    display: grid;
+    gap: 10px;
+    background: var(--glass-bg);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.target-board {
+    display: grid;
+    gap: 4px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+}
+
+.grid-3x3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4x4 { grid-template-columns: repeat(4, 1fr); }
+.grid-5x5 { grid-template-columns: repeat(5, 1fr); }
+
+/* Tiles */
+.tile {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    user-select: none;
+}
+
+.tile:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tile:active {
+    transform: scale(0.95);
+}
+
+/* Level 1 & 2 Specific */
+.game-board.grid-3x3 .tile { width: 80px; height: 80px; }
+.target-board.grid-3x3 { grid-template-columns: repeat(3, 1fr); }
+.target-board .tile { width: 30px; height: 30px; cursor: default; }
+.target-board .tile:hover { transform: none; }
+
+.game-board.grid-4x4 .tile { width: 70px; height: 70px; }
+
+.game-board.grid-5x5 .tile { width: 60px; height: 60px; }
+.game-board.grid-5x5 .tile.empty {
+    background: transparent;
+    border: 1px dashed var(--glass-border);
+    cursor: default;
+}
+.game-board.grid-5x5 .tile.empty:hover { transform: none; }
+
+/* Colors classes */
+.c-cyan { background-color: var(--neon-cyan) !important; box-shadow: 0 0 10px var(--neon-cyan); }
+.c-purple { background-color: var(--neon-purple) !important; box-shadow: 0 0 10px var(--neon-purple); }
+.c-green { background-color: var(--neon-green) !important; box-shadow: 0 0 10px var(--neon-green); }
+.c-pink { background-color: var(--neon-pink) !important; box-shadow: 0 0 10px var(--neon-pink); }
+.c-yellow { background-color: var(--neon-yellow) !important; box-shadow: 0 0 10px var(--neon-yellow); }
+
+/* Sequences Flash */
+.flash {
+    background-color: var(--text-primary) !important;
+    box-shadow: 0 0 20px var(--text-primary);
+    transform: scale(1.1);
+}
+
+@media (max-width: 600px) {
+    .game-board.grid-3x3 .tile { width: 60px; height: 60px; }
+    .game-board.grid-4x4 .tile { width: 55px; height: 55px; }
+    .game-board.grid-5x5 .tile { width: 45px; height: 45px; font-size: 1.2rem;}
+    h1 { font-size: 2rem; }
+}
